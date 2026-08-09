@@ -7,7 +7,7 @@ use axum::{
 use std::sync::Arc;
 use tracing::{debug, error, warn};
 
-use super::types::{DocumentUploadResponse, PaginatedDocumentsResponse, PaginationQuery};
+use super::types::{DocumentUploadResponse, PaginatedDocumentsResponse, PaginationQuery, RenameDocumentRequest};
 use crate::{
     auth::AuthUser, errors::document::DocumentError, models::DocumentResponse,
     services::documents as documents_service, AppState,
