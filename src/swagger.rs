@@ -46,6 +46,7 @@ use crate::{
         crate::routes::documents::crud::upload_document,
         crate::routes::documents::crud::list_documents,
         crate::routes::documents::crud::get_document_by_id,
+        crate::routes::documents::crud::rename_document,
         crate::routes::documents::crud::delete_document,
         crate::routes::documents::bulk::bulk_delete_documents,
         crate::routes::documents::crud::download_document,
@@ -191,6 +192,7 @@ use crate::{
             BulkDeleteResponse, PaginationInfo, DocumentDuplicatesResponse, crate::routes::documents::RetryOcrRequest,
             crate::routes::documents::RetryOcrResponse,
             crate::routes::documents::CancelOcrResponse,
+            crate::routes::documents::RenameDocumentRequest,
             // OCR schemas
             crate::models::AvailableLanguagesResponse, crate::models::LanguageInfo,
             crate::ocr::api::OcrHealthResponse, crate::errors::ApiErrorBody,
