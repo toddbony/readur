@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+# On removal stop the service; on upgrade postinst restarts it instead.
+if [ -d /run/systemd/system ] && [ "$1" = "remove" ]; then
+    systemctl stop readur.service >/dev/null 2>&1 || true
+fi
+
+exit 0

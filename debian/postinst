@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    # Create the service user only if it does not exist; never modify an existing one
+    # (on 104 the readur user predates this package and owns /data).
+    if ! getent passwd readur >/dev/null; then
+        if getent group readur >/dev/null; then
+            adduser --system --ingroup readur --no-create-home \
+                --home /nonexistent --quiet readur
+        else
+            adduser --system --group --no-create-home \
+                --home /nonexistent --quiet readur
+        fi
+    fi
+fi
+
+# Register the unit. A first install enables and starts nothing: /etc/readur.env must
+# exist first. An upgrade restarts the service if it is running (prerm leaves it
+# running on upgrade, so it picks up the new binary here).
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload >/dev/null || true
+    if [ "$1" = "configure" ] && [ -n "$2" ]; then
+        systemctl try-restart readur.service >/dev/null || true
+    fi
+fi
+
+exit 0

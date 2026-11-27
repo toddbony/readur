@@ -3,6 +3,29 @@ name = "readur"
 version = "3.1.5"
 edition = "2021"
 
+# scanstation fork: Debian package (cargo deb). Build on dev01 with
+#   cargo deb --deb-version <upstream>+scanstation<N> --maintainer "<name> <email>"
+# after building the frontend (frontend/dist). See debian/README.deploy.md.
+[package.metadata.deb]
+maintainer = "readur scanstation maintainers <maintainers@example.org>"
+section = "net"
+priority = "optional"
+depends = "$auto, adduser, systemd, ca-certificates, tesseract-ocr, tesseract-ocr-eng, poppler-utils, ocrmypdf, ghostscript, unpaper, pngquant, antiword, catdoc"
+extended-description = """\
+Readur (readur/readur) with the scanstation patches: document rename route, \
+text-layer-first PDF extraction, whitespace-aware garbage gate, post-OCR webhook. \
+Installs readur.service; a first install enables and starts nothing. Site \
+settings are read from /etc/readur.env, which the package never ships."""
+maintainer-scripts = "debian/"
+license-file = ["LICENSE", "0"]
+assets = [
+    ["target/release/readur", "usr/bin/", "755"],
+    ["frontend/dist/**/*", "usr/share/readur/frontend/dist/", "644"],
+    ["debian/readur.service", "usr/lib/systemd/system/", "644"],
+    ["debian/local.conf.example", "usr/share/doc/readur/", "644"],
+    ["debian/README.deploy.md", "usr/share/doc/readur/", "644"],
+]
+
 [[bin]]
 name = "readur"
 path = "src/main.rs"

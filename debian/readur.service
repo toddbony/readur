@@ -1,0 +1,26 @@
+# Readur, packaged for the scanstation fork (toddbony/readur, branch scanstation).
+#
+# Site settings live in /etc/readur.env (secrets: DATABASE_URL, JWT_SECRET, ...),
+# which this package never ships or touches. Host-local unit overrides, such as
+# the post-OCR webhook URL, belong in a drop-in:
+#   /etc/systemd/system/readur.service.d/local.conf
+# (see /usr/share/doc/readur/local.conf.example).
+[Unit]
+Description=Readur document archive (OCR + search)
+Documentation=file:/usr/share/doc/readur/README.deploy.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=readur
+Group=readur
+EnvironmentFile=/etc/readur.env
+# Readur finds its web frontend at ./frontend/dist relative to the working directory.
+WorkingDirectory=/usr/share/readur
+ExecStart=/usr/bin/readur
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
