@@ -5,7 +5,7 @@ use axum::{
     response::{Json, Response},
 };
 use std::sync::Arc;
-use tracing::{debug, error, warn};
+use tracing::{debug, error, info, warn};
 
 use super::types::{DocumentUploadResponse, PaginatedDocumentsResponse, PaginationQuery, RenameDocumentRequest};
 use crate::{
