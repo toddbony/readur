@@ -4,4 +4,4 @@
 # Post-OCR webhook (scanstation patch): POST {document_id, account} to the
 # classifier after each committed OCR result. Unset = off.
 [Service]
-Environment=READUR_OCR_WEBHOOK_URL=http://127.0.0.1:47101/
+Environment=READUR_OCR_WEBHOOK_URL=http://127.0.0.1:47101/classify

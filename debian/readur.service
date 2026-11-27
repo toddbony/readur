@@ -21,6 +21,9 @@ WorkingDirectory=/usr/share/readur
 ExecStart=/usr/bin/readur
 Restart=on-failure
 RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
 
 [Install]
 WantedBy=multi-user.target
