@@ -276,6 +276,8 @@ impl OcrQueueService {
             job.filename, job.claim.job_id, job.claim.document_id, result.confidence,
             result.word_count, job.started.elapsed().as_millis(), result.preprocessing_applied
         );
+        // scanstation patch: tell the classifier this document's OCR committed.
+        self.notify_ocr_committed(job.claim.document_id, job.user_id).await;
     }
 
     /// Keeps the preprocessed image for review, when there is one.

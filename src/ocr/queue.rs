@@ -28,6 +28,8 @@ mod process;
 mod processed_image;
 #[path = "queue_stats.rs"]
 mod stats;
+#[path = "queue_webhook.rs"]
+mod webhook;
 pub use cancel::{
     CancelOutcome, CancelledDocument, CANCELLED_ERROR_MESSAGE, CANCELLED_FAILURE_REASON,
 };
